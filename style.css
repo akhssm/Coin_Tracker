@@ -1,0 +1,185 @@
+/* ===== Global Styles ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background-color: #111;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+/* ===== Container ===== */
+.container {
+  width: 100%;
+  max-width: 1000px;
+}
+
+/* ===== Controls Section ===== */
+.controls {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.controls input {
+  flex: 1;
+  padding: 10px 15px;
+  border: 1px solid #444;
+  border-radius: 4px;
+  background-color: #111;
+  color: #fff; /* ✅ Text in white */
+  outline: none;
+}
+
+.controls input::placeholder {
+  color: #fff; /* ✅ Placeholder also in white */
+  opacity: 0.8; /* slightly dimmer white for better UX */
+}
+
+.controls button {
+  background-color: transparent;
+  color: #fff;
+  border: 1px solid #444;
+  padding: 10px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.controls button:hover {
+  background-color: #333;
+}
+
+/* ===== Crypto List ===== */
+.crypto-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* ===== Each Crypto Row ===== */
+.crypto-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #222;
+  padding: 15px 0;
+  transition: background 0.2s ease;
+}
+
+.crypto-item:hover {
+  background-color: #181818;
+}
+
+/* ===== Left Section (Logo + Name + Symbol) ===== */
+.crypto-left {
+  display: flex;
+  align-items: center;
+  flex: 2;
+  gap: 15px;
+}
+
+.crypto-left img {
+  width: 32px;
+  height: 32px;
+}
+
+/* Name and Symbol aligned properly */
+.crypto-info {
+  display: grid;
+  grid-template-columns: 160px 80px; /* ensures vertical alignment */
+  align-items: center;
+}
+
+.crypto-name {
+  font-size: 16px;
+  font-weight: 500;
+  color: #fff;
+}
+
+.crypto-symbol {
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff; /* bold white */
+  text-transform: uppercase;
+  text-align: left;
+}
+
+/* ===== Right Section (Price, Change, Market Cap) ===== */
+.crypto-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 3;
+  gap: 40px;
+  font-size: 14px;
+}
+
+.crypto-price {
+  min-width: 120px;
+  text-align: right;
+}
+
+.crypto-change {
+  min-width: 80px;
+  text-align: right;
+  font-weight: 600;
+}
+
+/* ✅ Bold white for Market Cap text */
+.crypto-market {
+  color: #fff;
+  font-weight: 700;
+  min-width: 200px;
+  text-align: right;
+}
+
+/* ===== Color Indicators ===== */
+.green {
+  color: #2ecc71;
+}
+
+.red {
+  color: #e74c3c;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 700px) {
+  .crypto-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .crypto-right {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+
+  .crypto-market {
+    text-align: left;
+  }
+
+  .controls {
+    flex-direction: column;
+  }
+
+  .controls input {
+    width: 100%;
+  }
+
+  .controls button {
+    width: 100%;
+  }
+
+  .crypto-info {
+    grid-template-columns: 120px 60px; /* Adjust for mobile view */
+  }
+}
